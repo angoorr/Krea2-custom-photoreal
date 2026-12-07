@@ -22,9 +22,10 @@ def preserved(expected, actual, path='workflow'):
     # Keep the field and its integer type, but compare every other original value exactly.
     if isinstance(expected, dict):
         for key,value in expected.items():
+            # LiteGraph may omit widgets_values when a node has no widgets.
+            # Missing and [] are equivalent only for an originally empty list.
             if (key=='widgets_values' and value==[] and path.startswith('workflow.nodes[')
-                    and path.count('.')==1 and expected.get('id')==8
-                    and expected.get('type')=='ConditioningZeroOut'):
+                    and path.count('.')==1):
                 assert actual.get(key,[])==[],(f'{path}.widgets_values',actual.get(key))
                 continue
             assert key in actual, f'{path}.{key} disappeared'

@@ -36,9 +36,10 @@ def stop(process):
 
 
 with ExitStack() as stack:
-    # Public userdata is rooted at <user-directory>/default in the pinned ComfyUI backend.
-    os.makedirs("/root/preflight-user/default/workflows", exist_ok=True)
-    Path("/root/preflight-user/default/user.css").touch()
+    # Test the same persisted workflow directory that the final image ships.
+    workflow_dir=Path('/opt/ComfyUI/user/default/workflows')
+    workflow_dir.mkdir(parents=True,exist_ok=True)
+    Path('/opt/ComfyUI/user/default/user.css').touch(exist_ok=True)
     token = secrets.token_urlsafe(32) + "+&/="
     # Discovery-only filenames exist solely in this disposable build stage.
     for asset in json.loads(Path('/usr/local/share/runpod/assets.source.json').read_text()):
@@ -47,8 +48,7 @@ with ExitStack() as stack:
         target.touch(exist_ok=False)
     processes = []
     for command in (
-        [sys.executable, "main.py", "--cpu", "--listen", "0.0.0.0", "--port", "8188",
-         "--user-directory", "/root/preflight-user"],
+        [sys.executable, "main.py", "--cpu", "--listen", "0.0.0.0", "--port", "8188"],
         runpy.run_path("/usr/local/bin/start-services.py")["jupyter_command"](Path.cwd()),
     ):
         process = subprocess.Popen(command, env={**os.environ, "JUPYTER_TOKEN": token})
@@ -86,6 +86,14 @@ with ExitStack() as stack:
                     raise ValueError("ComfyUI Connect landing page missing")
             with urlopen("http://127.0.0.1:8188/object_info", timeout=10) as response:
                 nodes = json.load(response)
+            workflow_url="http://127.0.0.1:8188/api/userdata?dir=workflows&recurse=true&split=false&full_info=true"
+            with urlopen(workflow_url,timeout=5) as response:
+                workflow_files=json.load(response)
+            if not any(item.get('path')=='Original.json' for item in workflow_files):
+                raise ValueError("ComfyUI userdata API did not list the packaged Original.json workflow")
+            with urlopen("http://127.0.0.1:8188/api/userdata/user.css",timeout=5) as response:
+                if response.status!=200:
+                    raise ValueError("ComfyUI userdata API could not serve the default user.css")
             for name in set(row['type'] for row in json.loads(Path('/usr/local/share/runpod/nodes.json').read_text()) if row['kind']=='backend'):
                 if name not in nodes:
                     raise SystemExit(f"Missing workflow node: {name}")
