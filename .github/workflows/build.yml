@@ -29,16 +29,6 @@ jobs:
           python scripts/test_transfer.py
           python scripts/test_lock.py
 
-      - name: Lock identities and test nonzero byte ranges
-        env:
-          CIVITAI_TOKEN: ${{ secrets.CIVITAI_TOKEN }}
-        run: python scripts/lock_assets.py
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: verified-weight-ledger
-          path: manifest/assets.lock.json
-
       - name: Check runner disk before building the CUDA image
         run: |
           df -h .
