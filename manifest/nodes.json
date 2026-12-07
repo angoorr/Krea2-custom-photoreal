@@ -1,0 +1,323 @@
+[
+  {
+    "id": 1,
+    "type": "UNETLoader",
+    "title": "KRAST INT8",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [],
+    "outputs": [
+      "MODEL"
+    ],
+    "widgets": [
+      "KRASTINT8.safetensors",
+      "default"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "LoraLoaderModelOnly",
+    "title": "Fusion r128",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "model"
+    ],
+    "outputs": [
+      "MODEL"
+    ],
+    "widgets": [
+      "badaramoni_krea2_realism_fusion_r128_fp16.safetensors",
+      0.85
+    ]
+  },
+  {
+    "id": 3,
+    "type": "LoraLoaderModelOnly",
+    "title": "Natural Photography V2",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "model"
+    ],
+    "outputs": [
+      "MODEL"
+    ],
+    "widgets": [
+      "SeedraAI REAL - Natural Photography V2.safetensors",
+      0.55
+    ]
+  },
+  {
+    "id": 4,
+    "type": "LoraLoaderModelOnly",
+    "title": "UNPOSED v1",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "model"
+    ],
+    "outputs": [
+      "MODEL"
+    ],
+    "widgets": [
+      "SEEDRAAI-UNPOSED-KREA2TURBO-v1.0.safetensors",
+      0.4
+    ]
+  },
+  {
+    "id": 5,
+    "type": "CLIPLoader",
+    "title": "Krea 2 text encoder",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [],
+    "outputs": [
+      "CLIP"
+    ],
+    "widgets": [
+      "qwen3vl_4b_fp8_scaled.safetensors",
+      "krea2",
+      "default"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "VAELoader",
+    "title": "Qwen Image VAE",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [],
+    "outputs": [
+      "VAE"
+    ],
+    "widgets": [
+      "qwen_image_vae.safetensors"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "CLIPTextEncode",
+    "title": "Photo prompt",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "clip"
+    ],
+    "outputs": [
+      "CONDITIONING"
+    ],
+    "widgets": [
+      "A vertical phone photo of a young adult woman at a neighborhood chai stall. A friend catches her mid-laugh as she turns away from the counter, a paper cup held near her chest. Open shade from the awning softens the light on her face. A few flyaway hairs catch the sun. Her cotton shirt creases at the elbow. The steel kettle and a passing bicycle are still recognizable behind her. Eye-level framing, slightly off-center, ordinary afternoon colors. Shot on a phone, slight sensor noise, mild phone HDR, slightly soft background."
+    ]
+  },
+  {
+    "id": 8,
+    "type": "ConditioningZeroOut",
+    "title": "Neutral conditioning",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "conditioning"
+    ],
+    "outputs": [
+      "CONDITIONING"
+    ],
+    "widgets": []
+  },
+  {
+    "id": 9,
+    "type": "EmptyLatentImage",
+    "title": "Portrait canvas",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [],
+    "outputs": [
+      "LATENT"
+    ],
+    "widgets": [
+      1152,
+      2048,
+      1
+    ]
+  },
+  {
+    "id": 10,
+    "type": "KSampler",
+    "title": "Pass 1 | Compose",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "model",
+      "positive",
+      "negative",
+      "latent_image"
+    ],
+    "outputs": [
+      "LATENT"
+    ],
+    "widgets": [
+      723415,
+      "fixed",
+      10,
+      1,
+      "er_sde",
+      "simple",
+      1
+    ]
+  },
+  {
+    "id": 11,
+    "type": "VAEDecodeTiled",
+    "title": "Decode base image",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "samples",
+      "vae"
+    ],
+    "outputs": [
+      "IMAGE"
+    ],
+    "widgets": [
+      512,
+      64,
+      64,
+      8
+    ]
+  },
+  {
+    "id": 12,
+    "type": "ImageScale",
+    "title": "Lanczos | Portrait QHD",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "image"
+    ],
+    "outputs": [
+      "IMAGE"
+    ],
+    "widgets": [
+      "lanczos",
+      1440,
+      2560,
+      "disabled"
+    ]
+  },
+  {
+    "id": 13,
+    "type": "VAEEncodeTiled",
+    "title": "Encode at 1440 x 2560",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "pixels",
+      "vae"
+    ],
+    "outputs": [
+      "LATENT"
+    ],
+    "widgets": [
+      512,
+      64,
+      64,
+      8
+    ]
+  },
+  {
+    "id": 14,
+    "type": "KSampler",
+    "title": "Pass 2 | Refine",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "model",
+      "positive",
+      "negative",
+      "latent_image"
+    ],
+    "outputs": [
+      "LATENT"
+    ],
+    "widgets": [
+      723416,
+      "fixed",
+      6,
+      1,
+      "er_sde",
+      "simple",
+      0.27
+    ]
+  },
+  {
+    "id": 15,
+    "type": "VAEDecodeTiled",
+    "title": "Decode refined image",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "samples",
+      "vae"
+    ],
+    "outputs": [
+      "IMAGE"
+    ],
+    "widgets": [
+      512,
+      64,
+      64,
+      8
+    ]
+  },
+  {
+    "id": 16,
+    "type": "KreaPhoneJPEG",
+    "title": "Phone grain | sRGB JPEG",
+    "kind": "backend",
+    "provider": "krea_phone_jpeg.py",
+    "inputs": [
+      "images"
+    ],
+    "outputs": [],
+    "widgets": [
+      "Krea2/Portrait_1440p",
+      90,
+      91027
+    ]
+  },
+  {
+    "id": 17,
+    "type": "LoraLoaderModelOnly",
+    "title": "Refine | Fusion r128",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "model"
+    ],
+    "outputs": [
+      "MODEL"
+    ],
+    "widgets": [
+      "badaramoni_krea2_realism_fusion_r128_fp16.safetensors",
+      0.65
+    ]
+  },
+  {
+    "id": 18,
+    "type": "LoraLoaderModelOnly",
+    "title": "Refine | Natural Photography V2",
+    "kind": "backend",
+    "provider": "comfy-core@6b747c0428c343e1417219641db93a4fb7cb69ae",
+    "inputs": [
+      "model"
+    ],
+    "outputs": [
+      "MODEL"
+    ],
+    "widgets": [
+      "SeedraAI REAL - Natural Photography V2.safetensors",
+      0.55
+    ]
+  }
+]
