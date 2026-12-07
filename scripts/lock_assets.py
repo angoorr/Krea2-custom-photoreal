@@ -3,11 +3,14 @@ import asyncio
 import json
 from pathlib import Path
 import re
+import os
 from urllib.parse import urlsplit, parse_qs, unquote
 import aiohttp
 from setup_models import response, headers_for, pieces
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE_MANIFEST = Path(os.environ.get('ASSET_SOURCE_MANIFEST', ROOT/'manifest'/'assets.json'))
+LOCK_OUTPUT = Path(os.environ.get('ASSET_LOCK_OUTPUT', ROOT/'manifest'/'assets.lock.json'))
 NETWORK_ERRORS = (aiohttp.ClientError, OSError, asyncio.IncompleteReadError)
 
 def diagnostic(exc):
@@ -123,7 +126,7 @@ async def lock(session, a):
         raise RuntimeError(f"{name} (nodes {a['nodes']}): {exc}") from None
 
 async def main():
-    records=json.loads((ROOT/'manifest/assets.json').read_text())
+    records=json.loads(SOURCE_MANIFEST.read_text())
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=45),auto_decompress=False,trust_env=True) as session:
         async def retry(record):
             for attempt in range(3):
@@ -137,7 +140,8 @@ async def main():
     failures=[str(r) for r in locked if isinstance(r,Exception)]
     if failures:
         raise SystemExit('\n'.join(failures))
-    (ROOT/'manifest/assets.lock.json').write_text(json.dumps(locked,indent=2)+'\n')
+    LOCK_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    LOCK_OUTPUT.write_text(json.dumps(locked,indent=2)+'\n')
     total=sum(a['bytes'] for a in locked)
     peak=total+sum(a['bytes'] for a in locked if pieces(a['bytes'])>1)
     print(f"Verified transfer GB {total/1e9:.3f}; peak staging + final GB {peak/1e9:.3f}; enabled character adds ~0.457 GB transfer / ~0.914 GB peak.")

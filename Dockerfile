@@ -7,7 +7,8 @@ COPY scripts/comfy_entry.py /opt/ComfyUI/custom_nodes/runpod_connect_entry.py
 COPY custom_nodes/krea_phone_jpeg.py /opt/ComfyUI/custom_nodes/krea_phone_jpeg.py
 COPY workflows/Original.json /opt/ComfyUI/user/default/workflows/Original.json
 COPY --chmod=444 workflows/Original.json /usr/local/share/runpod/Original.json
-COPY manifest/assets.lock.json /usr/local/share/runpod/assets.json
+COPY manifest/assets.json /usr/local/share/runpod/assets.source.json
+COPY scripts/lock_assets.py /usr/local/bin/lock-assets.py
 COPY scripts/setup_models.py /usr/local/bin/setup-models.py
 COPY --chmod=755 start.sh /usr/local/bin/start.sh
 COPY scripts/discovery.py /usr/local/bin/discovery.py

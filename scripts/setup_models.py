@@ -233,7 +233,7 @@ async def locked(client,a,dest,lockdir):
 
 async def main():
     root=Path(os.environ['COMFYUI_ROOT'])
-    assets=json.loads(Path('/usr/local/share/runpod/assets.json').read_text())
+    assets=json.loads(Path('/usr/local/share/runpod/assets.lock.json').read_text())
     timeout=int(os.getenv('MODEL_TRANSFER_TIMEOUT','3600'))
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=None,sock_connect=15,sock_read=25),auto_decompress=False,trust_env=False) as client:
         async def extra():
