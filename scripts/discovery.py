@@ -10,7 +10,7 @@ SLOTS = {
 }
 
 def check(nodes):
-    assets=json.loads(Path('/usr/local/share/runpod/assets.json').read_text())
+    assets=json.loads(Path('/usr/local/share/runpod/assets.source.json').read_text())
     paths=[a['destination'] for a in assets]
     character=Path(os.environ['COMFYUI_ROOT'])/'.model-staging/character-selection.json'
     if character.exists():

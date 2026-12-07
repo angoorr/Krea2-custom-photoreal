@@ -39,7 +39,7 @@ with ExitStack() as stack:
     os.makedirs("/root/preflight-user", exist_ok=True)
     token = secrets.token_urlsafe(32) + "+&/="
     # Discovery-only filenames exist solely in this disposable build stage.
-    for asset in json.loads(Path('/usr/local/share/runpod/assets.json').read_text()):
+    for asset in json.loads(Path('/usr/local/share/runpod/assets.source.json').read_text()):
         target=Path.cwd()/'models'/asset['destination']
         target.parent.mkdir(parents=True,exist_ok=True)
         target.touch(exist_ok=False)
