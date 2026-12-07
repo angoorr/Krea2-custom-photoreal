@@ -36,7 +36,8 @@ def stop(process):
 
 
 with ExitStack() as stack:
-    os.makedirs("/root/preflight-user", exist_ok=True)
+    os.makedirs("/root/preflight-user/workflows", exist_ok=True)
+    Path("/root/preflight-user/user.css").touch()
     token = secrets.token_urlsafe(32) + "+&/="
     # Discovery-only filenames exist solely in this disposable build stage.
     for asset in json.loads(Path('/usr/local/share/runpod/assets.source.json').read_text()):
