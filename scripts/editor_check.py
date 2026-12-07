@@ -73,8 +73,12 @@ def exercise(browser,file):
         for phase,location,message in console_errors:
             url=location.get('url','') if isinstance(location,dict) else ''
             parsed=urlsplit(url)
+            # A fresh ComfyUI profile has no user.css, no subgraphs directory and no
+            # saved template index. The frontend probes each once and handles the 404.
+            # Match exact paths so any other failed resource still fails the build.
             startup_404=(phase=='editor initialization' and '404 (Not Found)' in message and (
-                parsed.path in ('/user.css','/api/userdata/user.css')))
+                parsed.path in ('/user.css','/api/userdata/user.css','/api/userdata/comfy.templates.json')
+                or (parsed.path=='/api/userdata' and 'dir=subgraphs' in parsed.query)))
             startup_graph_probe=(phase=='editor initialization' and
                 message=='ComfyApp graph accessed before initialization' and 'settingStore-' in url)
             if startup_404 or startup_graph_probe:

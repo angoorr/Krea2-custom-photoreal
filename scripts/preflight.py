@@ -40,6 +40,7 @@ with ExitStack() as stack:
     workflow_dir=Path('/opt/ComfyUI/user/default/workflows')
     workflow_dir.mkdir(parents=True,exist_ok=True)
     Path('/opt/ComfyUI/user/default/user.css').touch(exist_ok=True)
+    (Path('/opt/ComfyUI/user/default')/'subgraphs').mkdir(parents=True,exist_ok=True)
     token = secrets.token_urlsafe(32) + "+&/="
     # Discovery-only filenames exist solely in this disposable build stage.
     for asset in json.loads(Path('/usr/local/share/runpod/assets.source.json').read_text()):
