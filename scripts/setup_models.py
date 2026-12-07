@@ -86,7 +86,7 @@ async def character(client):
                 size=int(total) if total.isdecimal() else None
         if not (commit and re.fullmatch('[a-f0-9]{40}',commit) and actual and re.fullmatch('[a-f0-9]{64}',actual) and size):
             api='https://huggingface.co/api/models/'+repo+'/revision/'+rev+'?blobs=true'
-            async with client.get(api,headers=headers_for(api),allow_redirects=False) as r:
+            async with client.get(api,headers=headers_for(api),auto_decompress=True,allow_redirects=False) as r:
                 if r.status!=200:
                     hint='check the repo, revision and HF_TOKEN read permission' if r.status in (401,403,404) else 'check HF availability and the repository revision'
                     raise InstallIssue(f'Character identity lookup HTTP {r.status}: {hint}')
