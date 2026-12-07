@@ -10,6 +10,8 @@ COPY --chmod=444 workflows/Original.json /usr/local/share/runpod/Original.json
 COPY manifest/assets.json /usr/local/share/runpod/assets.source.json
 COPY scripts/lock_assets.py /usr/local/bin/lock-assets.py
 COPY scripts/setup_models.py /usr/local/bin/setup-models.py
+# lock-assets.py imports this module by its Python name.
+COPY scripts/setup_models.py /usr/local/bin/setup_models.py
 COPY --chmod=755 start.sh /usr/local/bin/start.sh
 COPY scripts/discovery.py /usr/local/bin/discovery.py
 COPY manifest/nodes.json /usr/local/share/runpod/nodes.json

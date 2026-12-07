@@ -25,6 +25,10 @@ from contextlib import ExitStack
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+# Exercise the exact import used by lock-assets.py before the image can publish.
+sys.path.insert(0, '/usr/local/bin')
+runpy.run_path('/usr/local/bin/lock-assets.py', run_name='preflight_lock_import')
+
 
 def stop(process):
     process.terminate()
